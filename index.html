@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#241a16">
+    <meta name="description" content="Jelajahi menu Cafe Haju dan siapkan pesananmu melalui WhatsApp.">
+    <title>Cafe Haju — Menu & Pesanan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Cafe Haju, ke beranda">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-copy"><strong>CAFE HAJU</strong><small>COFFEE · COMFORT · COMPANY</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#menu">Menu</a>
+        <a href="#about">Tentang</a>
+        <a href="#order">Pemesanan</a>
+      </nav>
+      <button class="cart-trigger" id="openCart" type="button" aria-haspopup="dialog">
+        <span aria-hidden="true">♧</span><span class="cart-trigger-label">Keranjang</span>
+        <span class="cart-count" id="cartCount" aria-label="0 item">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE WARMTH AFTER DARK</p>
+          <h1>Malam yang<br><em>lebih nyaman.</em></h1>
+          <p class="hero-description">Tempat singgah untuk cerita yang panjang, kopi yang hangat, dan waktu yang berjalan pelan.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#menu">Jelajahi Menu <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#order">Cara Memesan</a>
+          </div>
+          <div class="hero-note"><span class="pulse-dot"></span> GOOD FOOD, SLOW MOMENTS</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div><div class="art-moon"></div>
+          <div class="art-table"></div><div class="art-cup"><span></span></div>
+          <div class="art-steam steam-one"></div><div class="art-steam steam-two"></div>
+          <div class="art-caption">a place to<br>stay a little longer</div>
+        </div>
+        <a class="scroll-cue" href="#menu"><span></span> SCROLL TO EXPLORE</a>
+      </section>
+
+      <section class="featured section-wrap" id="featured" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">DARI DAPUR HAJU</p><h2>Yang jadi <em>favorit.</em></h2></div>
+          <a class="text-link" href="#menu">Lihat semua menu <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+      </section>
+
+      <section class="menu-section section-wrap" id="menu">
+        <div class="section-heading menu-heading">
+          <div><p class="eyebrow">DIBUAT UNTUK DINIKMATI</p><h2>Temukan <em>favoritmu.</em></h2></div>
+          <p class="section-intro">Dari tegukan pertama sampai suapan terakhir,<br>pilih yang paling pas untuk malammu.</p>
+        </div>
+        <div class="catalog-toolbar">
+          <label class="search-field">
+            <span class="sr-only">Cari menu</span><span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Cari menu atau rasa..." autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="reload-button" id="reloadMenu" type="button"><span aria-hidden="true">↻</span> Muat Ulang Menu</button>
+        </div>
+        <div class="filter-row">
+          <label class="filter-select"><span class="sr-only">Kategori</span><select id="categoryFilter"><option value="">Semua Kategori</option></select></label>
+          <label class="filter-select"><span class="sr-only">Tag menu</span><select id="tagFilter">
+            <option value="">Semua Tag</option><option>Best Seller</option><option>Viral</option><option>Signature</option><option>New</option><option>Healthy</option>
+          </select></label>
+          <label class="filter-select"><span class="sr-only">Ketersediaan</span><select id="statusFilter">
+            <option value="">Semua Ketersediaan</option><option>Tersedia</option><option>Stok Terbatas</option><option>Habis</option>
+          </select></label>
+          <label class="filter-select sort-select"><span class="sr-only">Urutkan menu</span><select id="sortFilter">
+            <option value="default">Urutkan: Default</option><option value="price-asc">Harga Terendah</option><option value="price-desc">Harga Tertinggi</option><option value="name">Nama A–Z</option>
+          </select></label>
+          <button class="reset-button" id="resetFilters" type="button">Reset Filter</button>
+        </div>
+        <div class="results-line"><p id="resultCount" aria-live="polite">Menyiapkan menu...</p><span class="results-divider"></span><p class="results-hint">Pilih menu, atur jumlah, lalu pesan.</p></div>
+        <div class="load-message" id="loadMessage" role="status" hidden></div>
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><span aria-hidden="true">✳</span><h3>Belum ada yang cocok.</h3><p>Coba kata kunci atau filter yang berbeda.</p><button class="button button-outline" id="emptyReset" type="button">Reset pencarian</button></div>
+        <div class="catalog-footnote">Menu mengikuti ketersediaan terbaru dari Cafe Haju. <span>Harga dapat dikonfirmasi kembali saat pemesanan.</span></div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="about-image" aria-hidden="true"><div class="about-light"></div><div class="about-silhouette"></div><span>WOOD · CORAL STONE · WARM LIGHT</span></div>
+        <div class="about-copy">
+          <p class="eyebrow">SEDIKIT TENTANG HAJU</p>
+          <h2>Ruang untuk<br><em>berhenti sejenak.</em></h2>
+          <p>Cafe Haju adalah cafe untuk menikmati suasana nongkrong malam. Nuansa kayu dan batu coral menghadirkan rasa hangat, nyaman, dan dekat—untuk waktu yang ingin kamu nikmati lebih lama.</p>
+          <a class="text-link" href="#order">Pesan untuk dinikmati <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="order-section section-wrap" id="order">
+        <div class="order-heading"><p class="eyebrow">DARI HAJU, UNTUK KAMU</p><h2>Semudah bilang <em>“mau”.</em></h2><p>Pilih menu, ceritakan pesananmu, lalu lanjutkan di WhatsApp.</p></div>
+        <div class="order-steps">
+          <article><span class="step-number">01</span><div><h3>Pilih menu</h3><p>Jelajahi pilihan dan tambahkan ke keranjang.</p></div></article>
+          <article><span class="step-number">02</span><div><h3>Atur pesanan</h3><p>Isi nama dan tipe pesanan, lalu cek kembali ringkasannya.</p></div></article>
+          <article><span class="step-number">03</span><div><h3>Lanjut via WhatsApp</h3><p>Kami akan mengonfirmasi ketersediaan dan detail pesananmu.</p></div></article>
+        </div>
+        <div class="payment-note">
+          <div class="qris-placeholder" aria-label="QRIS contoh, bukan untuk pembayaran"><span class="qris-stamp">SAMPLE</span><strong>QRIS<br>CONTOH</strong><small>BUKAN UNTUK PEMBAYARAN</small></div>
+          <div class="payment-copy"><span class="warning-label">QRIS CONTOH — BUKAN UNTUK PEMBAYARAN</span><h3>Pembayaran, setelah dikonfirmasi.</h3><p>Setelah Cafe Haju mengonfirmasi pesanan dan totalnya, pembayaran dapat dilakukan melalui QRIS resmi Cafe Haju. Bukti pembayaran bisa dikirimkan secara manual melalui chat WhatsApp.</p><a class="text-link whatsapp-link" href="https://wa.me/6282318776424" target="_blank" rel="noopener noreferrer">Chat Cafe Haju <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">H</span><span class="brand-copy"><strong>CAFE HAJU</strong><small>COFFEE · COMFORT · COMPANY</small></span></a>
+      <p>Temani malammu, satu cerita pada satu waktu.</p>
+      <a class="footer-whatsapp" href="https://wa.me/6282318776424" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+      <small class="copyright">© <span id="currentYear"></span> Cafe Haju</small>
+    </footer>
+
+    <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailName">
+      <button class="dialog-close" type="button" data-close-detail aria-label="Tutup detail">×</button>
+      <div class="detail-layout"><div class="detail-image image-frame"><img id="detailImage" alt=""><span class="image-fallback">HAJU</span></div>
+        <div class="detail-copy"><p class="eyebrow" id="detailCategory"></p><h2 id="detailName"></h2><p class="detail-price" id="detailPrice"></p><div class="detail-tags" id="detailTags"></div><p class="detail-description" id="detailDescription"></p><p class="detail-stock" id="detailStock"></p>
+          <div class="detail-buy"><div class="quantity-control"><button type="button" data-detail-qty="-1" aria-label="Kurangi jumlah">−</button><output id="detailQty">1</output><button type="button" data-detail-qty="1" aria-label="Tambah jumlah">+</button></div><button class="button button-primary" id="addDetail" type="button">Tambah ke Keranjang</button></div>
+        </div></div>
+    </dialog>
+
+    <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+      <div class="cart-panel">
+        <div class="cart-header"><div><p class="eyebrow">PESANANMU</p><h2 id="cartTitle">Keranjang <em>Haju.</em></h2></div><button class="dialog-close" type="button" data-close-cart aria-label="Tutup keranjang">×</button></div>
+        <div class="cart-content">
+          <div class="cart-items" id="cartItems"></div>
+          <div class="cart-empty" id="cartEmpty" hidden><span aria-hidden="true">♧</span><h3>Keranjangmu masih kosong.</h3><p>Temukan sesuatu yang enak dari menu kami.</p><button class="button button-outline" id="browseMenu" type="button">Jelajahi Menu</button></div>
+          <p class="cart-notice" id="cartNotice" role="status" hidden></p>
+          <form id="checkoutForm" class="checkout-form">
+            <h3>Detail pemesan</h3>
+            <label>Nama pemesan <span>*</span><input name="customerName" type="text" maxlength="80" placeholder="Nama kamu" required></label>
+            <fieldset><legend>Tipe pesanan <span>*</span></legend><label class="radio-option"><input type="radio" name="orderType" value="Makan di tempat" required> Makan di tempat</label><label class="radio-option"><input type="radio" name="orderType" value="Takeaway" required> Takeaway</label></fieldset>
+            <label>Nomor meja <small>(opsional)</small><input name="tableNumber" type="text" maxlength="20" placeholder="Isi jika sudah tahu"></label>
+            <label>Catatan pesanan <small>(opsional)</small><textarea name="orderNote" rows="2" maxlength="300" placeholder="Ada permintaan khusus?"></textarea></label>
+            <div class="cart-total"><span><span id="cartTotalItems">0 item</span><strong>Total</strong></span><strong id="cartTotalPrice">Rp0</strong></div>
+            <p class="checkout-disclaimer">Pesanan belum diproses sampai dikonfirmasi oleh Cafe Haju melalui WhatsApp. Membuka WhatsApp tidak otomatis mengirim pesanan.</p>
+            <button class="button button-primary checkout-button" id="checkoutButton" type="submit">Lanjut Pesan via WhatsApp <span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
